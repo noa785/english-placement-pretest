@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Placement Pre-Test</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root{
+  --teal:#158B87; --teal2:#1A9E99; --tealSoft:#e6f4f3; --ink:#1d2b2a; --muted:#5f6f6e;
+  --line:#d9e6e5; --bg:#f6faf9; --ok:#1f8a4c; --bad:#c0392b; --gold:#d79b1f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.ar{direction:rtl;text-align:right;font-family:Tahoma,"Segoe UI",sans-serif;color:var(--muted);font-size:.95rem;margin:.25rem 0 .6rem}
+header{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.35rem;letter-spacing:.3px}
+header p{margin:4px 0 0;opacity:.9;font-size:.92rem}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+.progress{height:8px;background:#dcebea;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.progress>div{height:100%;background:var(--teal);transition:width .4s}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.steps span{font-size:.78rem;padding:4px 10px;border-radius:99px;background:#e9f1f0;color:var(--muted)}
+.steps span.on{background:var(--teal);color:#fff}
+.steps span.done{background:#cfe9e7;color:var(--teal)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+h2{margin:0 0 4px;color:var(--teal);font-size:1.25rem}
+h3{margin:14px 0 8px;font-size:1.05rem}
+.q{border-top:1px solid var(--line);padding:14px 0 6px}
+.q:first-of-type{border-top:none}
+.qn{font-weight:600}
+.lvl{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--tealSoft);color:var(--teal);margin-left:6px;vertical-align:middle}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}
+.opt{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;transition:.15s;font-size:.96rem}
+.opt:hover{border-color:var(--teal2)}
+.opt.sel{border-color:var(--teal);background:var(--tealSoft);font-weight:600}
+.passage{background:#f9fcfc;border-left:4px solid var(--teal2);padding:12px 14px;border-radius:8px;margin:10px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff}
+textarea{min-height:200px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.btns{display:flex;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+button{font-family:inherit;font-size:1rem;border:none;border-radius:10px;padding:11px 20px;cursor:pointer;font-weight:600}
+.primary{background:var(--teal);color:#fff}
+.primary:hover{background:#117471}
+.ghost{background:#e9f1f0;color:var(--teal)}
+.danger{background:#fbeaea;color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.audio{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--tealSoft);border-radius:10px;padding:10px 12px;margin:10px 0}
+.small{font-size:.85rem;color:var(--muted)}
+.warn{background:#fff7e6;border:1px solid #f1d9a6;border-radius:10px;padding:10px 12px;font-size:.9rem}
+.rec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:inline-block;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.rubric{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;align-items:center;margin:6px 0}
+.rubric select{padding:8px}
+.big{font-size:3rem;font-weight:800;color:var(--teal);line-height:1}
+.levelbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.badge{background:var(--teal);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:1.4rem}
+.bars .row{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:.93rem}
+.bar{height:14px;background:#e4efee;border-radius:99px;overflow:hidden}
+.bar>div{height:100%;border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+th{background:var(--tealSoft);color:var(--teal)}
+footer{text-align:center;font-size:.82rem;color:var(--muted);padding:20px}
+footer a{color:var(--teal)}
+#report{background:#fff;padding:26px;color:#1d2b2a}
+#report h1{color:var(--teal);margin:0;font-size:1.5rem}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--teal);padding-bottom:10px;margin-bottom:14px}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.78rem;font-weight:700}
+.chip-ok{background:#e3f4ea;color:var(--ok)}
+.chip-mid{background:#fff4dc;color:#9a6b0b}
+.chip-bad{background:#fbe7e5;color:var(--bad)}
+.rfoot{border-top:1px solid var(--line);margin-top:18px;padding-top:8px;font-size:.78rem;color:var(--muted);text-align:center}
+.avoid{page-break-inside:avoid}
+</style>
+</head>
+<body>
+<header>
+  <h1>English Placement Pre-Test</h1>
+  <p>Listening · Reading · Grammar · Vocabulary · Writing · Speaking &nbsp;|&nbsp; Score out of 100 → CEFR level</p>
+</header>
+<div class="wrap">
+  <div class="progress"><div id="pbar" style="width:0%"></div></div>
+  <div class="steps" id="steps"></div>
+  <div id="app"></div>
+</div>
+<footer>Designed &amp; Developed by Nora Aldossari · <a href="https://www.linkedin.com/in/nora-al-dossari-918246132" target="_blank" rel="noopener">LinkedIn</a></footer>
+
+<script>
+/* ================= TEST CONTENT ================= */
+const LISTENING = [
+ {id:"L1", level:"A1", script:"Hello! My name is Omar. I have a big family. I have two sisters and one brother. My sister Lina is eight years old. We have a white cat called Snow.",
+  qs:[
+   {q:"How many sisters does Omar have?", o:["One","Two","Three","Four"], a:1, lv:"A1"},
+   {q:"What colour is the cat?", o:["Black","Brown","White","Grey"], a:2, lv:"A1"},
+   {q:"How old is Lina?", o:["Six","Seven","Eight","Ten"], a:2, lv:"A1"}
+  ]},
+ {id:"L2", level:"A2-B1", script:"Good morning, students. Please listen carefully. Tomorrow's school trip to the science museum will leave at eight thirty, not nine o'clock. Remember to bring your lunch, a bottle of water and a notebook. The bus will return to school at two fifteen. Students who forget their permission form will not be able to join the trip.",
+  qs:[
+   {q:"What time will the trip leave?", o:["8:00","8:30","9:00","2:15"], a:1, lv:"A2"},
+   {q:"Which item is NOT mentioned?", o:["Lunch","A notebook","A camera","Water"], a:2, lv:"A2"},
+   {q:"What happens if a student forgets the permission form?", o:["They must call their parents","They cannot go on the trip","They pay a fee","They sit at the back of the bus"], a:1, lv:"B1"}
+  ]},
+ {id:"L3", level:"B1-B2", script:"I used to think that learning a language was all about memorising long lists of words. But when I moved abroad, I realised that what really helped me was listening to people every day and not being afraid of making mistakes. At first, I felt embarrassed when people corrected me, but later I understood that every mistake was teaching me something. Now I always tell my students: speak first, perfect later.",
+  qs:[
+   {q:"What did the speaker believe at first?", o:["Grammar is the most important part","Learning is mainly memorising word lists","Travelling is not necessary","Mistakes should be avoided at all costs"], a:1, lv:"B1"},
+   {q:"What helped the speaker the most?", o:["Studying in a library","Taking private lessons","Daily listening and not fearing mistakes","Reading many novels"], a:2, lv:"B1"},
+   {q:"How did the speaker feel when people first corrected them?", o:["Angry","Embarrassed","Proud","Confused"], a:1, lv:"B2"},
+   {q:"What does \"speak first, perfect later\" mean?", o:["Only speak when you are sure you are correct","Practise speaking even before you are fully accurate","Speaking is less important than writing","Teachers should correct every mistake immediately"], a:1, lv:"B2"}
+  ]}
+];
+
+const READING = [
+ {id:"R1", level:"A1", title:"Passage A",
+  text:"My name is Sara. I am ten years old. I live in Riyadh with my mother, my father and my two brothers. Every morning I go to school by bus. My favourite subject is science because I like doing experiments. After school I do my homework, and then I play with my cat, Lulu. On Fridays we visit my grandmother and eat lunch together.",
+  qs:[
+   {q:"How old is Sara?", o:["Eight","Nine","Ten","Twelve"], a:2, lv:"A1"},
+   {q:"How does Sara go to school?", o:["By car","By bus","On foot","By train"], a:1, lv:"A1"},
+   {q:"Why does Sara like science?", o:["Her teacher is kind","She likes doing experiments","It is easy","Her brothers like it"], a:1, lv:"A2"}
+  ]},
+ {id:"R2", level:"B1", title:"Passage B",
+  text:"Last year, students at Al-Noor School decided to turn an empty area behind their school into a garden. At first, many teachers thought it was a waste of time because the ground was dry and full of stones. However, the students did not give up. They collected money by selling cakes, bought seeds and tools, and worked every Thursday afternoon. After six months, the garden was full of tomatoes, mint and flowers. Today, the school uses the vegetables in its cafeteria, and younger students visit the garden to learn about plants.",
+  qs:[
+   {q:"Why did some teachers think the project was a waste of time?", o:["The students were too young","The ground was dry and stony","There was no money","It was too far from school"], a:1, lv:"A2"},
+   {q:"How did the students get money for the garden?", o:["Their parents paid","The school gave it","They sold cakes","They sold vegetables"], a:2, lv:"B1"},
+   {q:"In the passage, \"did not give up\" means the students...", o:["kept trying","stopped working","asked for help","changed their plan"], a:0, lv:"B1"},
+   {q:"Which statement is TRUE?", o:["The garden took one month to grow","Teachers did most of the work","Vegetables from the garden are used in the cafeteria","Only older students visit the garden"], a:2, lv:"B1"}
+  ]},
+ {id:"R3", level:"B2-C1", title:"Passage C",
+  text:"Researchers have long suspected that screens affect sleep, but the reasons appear to be more complex than once believed. While the blue light emitted by phones can delay the release of melatonin, the hormone that signals the body to rest, recent studies suggest that the content itself may matter more. An exciting game or a stressful message can keep the brain alert long after the device is switched off. Consequently, some experts now argue that simply using a 'night mode' filter is insufficient; what teenagers need is a consistent routine that separates screen use from bedtime by at least an hour.",
+  qs:[
+   {q:"What is the main idea of the passage?", o:["Blue light is the only reason screens harm sleep","The link between screens and sleep is more complex than just light","Teenagers should never use phones","Night mode filters solve sleep problems"], a:1, lv:"B2"},
+   {q:"The word \"Consequently\" is closest in meaning to...", o:["However","As a result","In addition","For example"], a:1, lv:"B2"},
+   {q:"What can be inferred about 'night mode' filters?", o:["They improve sleep completely","They are harmful","They help a little but are not enough on their own","They increase melatonin"], a:2, lv:"C1"}
+  ]}
+];
+
+const GRAMMAR = [
+ {q:"She ___ a teacher.", o:["am","is","are","be"], a:1, lv:"A1"},
+ {q:"They ___ football every Saturday.", o:["plays","playing","play","is play"], a:2, lv:"A1"},
+ {q:"There ___ two apples on the table.", o:["is","are","am","be"], a:1, lv:"A1"},
+ {q:"I ___ my homework yesterday.", o:["do","done","did","doing"], a:2, lv:"A1"},
+ {q:"Look! The baby ___.", o:["sleeps","is sleeping","sleep","slept"], a:1, lv:"A2"},
+ {q:"This book is ___ than that one.", o:["more interesting","most interesting","interestinger","more interestinger"], a:0, lv:"A2"},
+ {q:"We ___ to Jeddah next week. We bought the tickets.", o:["went","have gone","are going","go"], a:2, lv:"A2"},
+ {q:"I have lived here ___ 2019.", o:["for","since","from","at"], a:1, lv:"A2"},
+ {q:"If it rains tomorrow, we ___ at home.", o:["stayed","would stay","will stay","stay will"], a:2, lv:"B1"},
+ {q:"The letter ___ by my grandmother many years ago.", o:["wrote","was written","has write","writing"], a:1, lv:"B1"},
+ {q:"She asked me where ___.", o:["did I live","do I live","I lived","lived I"], a:2, lv:"B1"},
+ {q:"You ___ wear a uniform on Thursday; it's optional.", o:["mustn't","don't have to","can't","shouldn't to"], a:1, lv:"B1"},
+ {q:"By the time we arrived, the film ___.", o:["already started","has already started","had already started","was already start"], a:2, lv:"B2"},
+ {q:"If I ___ more time, I would learn Japanese.", o:["have","had","will have","would have"], a:1, lv:"B2"},
+ {q:"I'm used to ___ up early for school.", o:["get","getting","got","be get"], a:1, lv:"B2"},
+ {q:"The project, ___ was finished last month, won an award.", o:["that","what","which","who"], a:2, lv:"B2"},
+ {q:"If she had studied harder, she ___ the exam.", o:["would pass","will pass","had passed","would have passed"], a:3, lv:"C1"},
+ {q:"Hardly ___ the house when it started to rain.", o:["we had left","had we left","did we leave","we left"], a:1, lv:"C1"},
+ {q:"Not only ___ the exam, but she also got the highest mark.", o:["she passed","passed she","did she pass","she did pass"], a:2, lv:"C1"},
+ {q:"It's high time we ___ a decision.", o:["make","made","will make","have made"], a:1, lv:"C1"}
+];
+
+const VOCAB = [
+ {q:"Which one is a fruit?", o:["chair","banana","pencil","door"], a:1, lv:"A1"},
+ {q:"The opposite of \"hot\" is ___.", o:["big","fast","cold","happy"], a:2, lv:"A1"},
+ {q:"We cook food in the ___.", o:["bedroom","kitchen","garden","classroom"], a:1, lv:"A1"},
+ {q:"A person who helps sick people in a hospital is a ___.", o:["pilot","farmer","nurse","chef"], a:2, lv:"A2"},
+ {q:"I didn't eat breakfast, so I'm very ___.", o:["hungry","tired","sleepy","thirsty"], a:0, lv:"A2"},
+ {q:"\"Huge\" means ___.", o:["very small","very big","very old","very fast"], a:1, lv:"A2"},
+ {q:"It's dark in here. Please ___ the light.", o:["turn off","look at","turn on","give up"], a:2, lv:"B1"},
+ {q:"She was ___ when she won the prize.", o:["bored","annoyed","delighted","ashamed"], a:2, lv:"B1"},
+ {q:"He always ___ his promises.", o:["makes","keeps","does","takes"], a:1, lv:"B1"},
+ {q:"The scientist made an important ___.", o:["discover","discovered","discovery","discovering"], a:2, lv:"B1"},
+ {q:"The museum has an ___ of ancient coins.", o:["expedition","exhibition","explanation","expression"], a:1, lv:"B2"},
+ {q:"\"Reluctant\" means ___.", o:["excited","unwilling","careful","lucky"], a:1, lv:"B2"},
+ {q:"\"Ambiguous\" means ___.", o:["very clear","having more than one meaning","extremely old","full of energy"], a:1, lv:"C1"},
+ {q:"The city plans to ___ the use of plastic bags.", o:["curve","carve","curb","curl"], a:2, lv:"C1"},
+ {q:"Her argument was so ___ that everyone agreed with her.", o:["compulsory","complacent","compatible","compelling"], a:3, lv:"C1"}
+];
+
+const WRITING_PROMPT = {
+ title:"Writing Task",
+ text:"Write about the best day you remember. Where were you? Who was with you? What happened? How did you feel, and why was it special?",
+ tip:"Young or beginner students: write 3 to 6 sentences. Older or stronger students: write 120 to 200 words, with an introduction, details and a conclusion."
+};
+
+const SPEAKING = [
+ {id:"S1", lv:"A1-A2", t:"Introduce yourself", d:"Say your name, your age, your school and grade, your family, and what you like to do.", sec:45},
+ {id:"S2", lv:"A2-B1", t:"Describe a place", d:"Describe your favourite place. Where is it? What does it look like? What do you do there? Why do you like it?", sec:60},
+ {id:"S3", lv:"B1-C1", t:"Give your opinion", d:"Should students have homework every day? Give your opinion, two reasons, and an example.", sec:75}
+];
+
+const RUBRIC_W = ["Task completion","Organisation & ideas","Grammar accuracy","Vocabulary range","Spelling & punctuation"];
+const RUBRIC_S = ["Fluency","Pronunciation","Grammar","Vocabulary","Ideas & task completion"];
+const RLAB = ["0 - No answer / not understandable","1 - Limited (A1-A2)","2 - Good (B1-B2)","3 - Excellent (C1+)"];
+
+const LEVELS = [
+ {min:0,  max:19, code:"Pre-A1", en:"Starter", ar:"تمهيدي",
+  desc:"Recognises a few familiar words and very simple phrases. Needs strong support to understand or respond."},
+ {min:20, max:34, code:"A1", en:"Beginner", ar:"مبتدئ",
+  desc:"Understands and uses familiar everyday expressions and very basic sentences about themselves and their surroundings."},
+ {min:35, max:49, code:"A2", en:"Elementary", ar:"أساسي",
+  desc:"Understands frequently used expressions and can communicate in simple, routine tasks on familiar topics."},
+ {min:50, max:64, code:"B1", en:"Intermediate", ar:"متوسط",
+  desc:"Understands the main points of clear standard input, can describe experiences and give brief reasons and opinions."},
+ {min:65, max:79, code:"B2", en:"Upper-Intermediate", ar:"فوق المتوسط",
+  desc:"Understands the main ideas of complex texts and can interact with fluency and spontaneity on a wide range of topics."},
+ {min:80, max:91, code:"C1", en:"Advanced", ar:"متقدم",
+  desc:"Understands demanding, longer texts and implicit meaning; expresses ideas fluently, flexibly and accurately."},
+ {min:92, max:100, code:"C2", en:"Proficient", ar:"متمكن",
+  desc:"Understands virtually everything heard or read and expresses themselves precisely, even in complex situations."}
+];
+
+const SECTIONS = [
+ {key:"listening", name:"Listening", max:15},
+ {key:"reading",   name:"Reading",   max:20},
+ {key:"grammar",   name:"Grammar",   max:20},
+ {key:"vocab",     name:"Vocabulary",max:15},
+ {key:"writing",   name:"Writing",   max:15},
+ {key:"speaking",  name:"Speaking",  max:15}
+];
+
+const RECS = {
+ listening:"Daily short listening (songs, stories, cartoons with English subtitles), then retell in 2-3 sentences. Practise listening for numbers, times and key details.",
+ reading:"Graded readers at the student's level, 10-15 minutes a day. Practise finding the main idea, key details and guessing words from context.",
+ grammar:"Focus on the tenses and structures missed in the test, with short controlled practice followed by using them in the student's own sentences.",
+ vocab:"Topic-based word lists with pictures and example sentences, weekly review cards, and learning word families (discover / discovery).",
+ writing:"Guided writing with a model and sentence starters, then building to paragraphs: idea, details, conclusion. Keep a personal error checklist.",
+ speaking:"Short daily speaking tasks (describe, explain, give an opinion) with gentle correction after speaking, not during it."
+};
+
+/* ================= STATE ================= */
+const KEY="eli_pretest_v1";
+let S = load() || fresh();
+function fresh(){return {step:0,info:{name:"",grade:"",age:"",date:new Date().toISOString().slice(0,10),teacher:""},
+ ans:{listening:{},reading:{},grammar:{},vocab:{}}, writing:"", plays:{}, speakNotes:{}, rw:[null,null,null,null,null], rs:[null,null,null,null,null], tnotes:"", start:Date.now(), end:null};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):null;}catch(e){return null;}}
+const recordings = {}; // blob URLs (not persisted)
+
+const STEPS=["Start","Listening","Reading","Grammar","Vocabulary","Writing","Speaking","Teacher scoring","Results"];
+const app=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderSteps(){
+  document.getElementById("steps").innerHTML=STEPS.map((s,i)=>`<span class="${i===S.step?'on':i<S.step?'done':''}">${i+1}. ${s}</span>`).join("");
+  document.getElementById("pbar").style.width=(S.step/(STEPS.length-1)*100)+"%";
+}
+function go(n){S.step=n;save();render();window.scrollTo({top:0,behavior:"smooth"});}
+function nav(back,next,nextLabel="Next ›",disabled=false){
+  return `<div class="btns">${back!==null?`<button class="ghost" onclick="go(${back})">‹ Back</button>`:'<span></span>'}
+  <button class="primary" ${disabled?'disabled':''} onclick="go(${next})">${nextLabel}</button></div>`;
+}
+function mcq(sec,id,item,num){
+  const cur=S.ans[sec][id];
+  return `<div class="q"><div class="qn">${num}. ${esc(item.q)} <span class="lvl">${item.lv}</span></div>
+  <div class="opts">${item.o.map((o,i)=>`<div class="opt ${cur===i?'sel':''}" onclick="pick('${sec}','${id}',${i},this)">${String.fromCharCode(65+i)}. ${esc(o)}</div>`).join("")}</div></div>`;
+}
+function pick(sec,id,i,el){S.ans[sec][id]=i;save();
+  el.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");
+  const c=document.getElementById("count-"+sec); if(c) c.textContent=answered(sec);}
+function totalQ(sec){return sec==="listening"?LISTENING.reduce((a,b)=>a+b.qs.length,0):sec==="reading"?READING.reduce((a,b)=>a+b.qs.length,0):sec==="grammar"?GRAMMAR.length:VOCAB.length;}
+function answered(sec){return `${Object.keys(S.ans[sec]).length} / ${totalQ(sec)} answered`;}
+
+/* ================= SCREENS ================= */
+function render(){
+  renderSteps();
+  const f=[sStart,sListening,sReading,sGrammar,sVocab,sWriting,sSpeaking,sTeacher,sResults][S.step];
+  app.innerHTML=f();
+  if(S.step===8) drawResults();
+}
+
+function sStart(){const i=S.info;return `
+<div class="card">
+ <h2>Welcome</h2>
+ <p>This placement test measures the student's English across six skills. The total score is out of <b>100</b> and is converted to a CEFR level (Pre-A1 to C2).</p>
+ <div class="ar">هذا الاختبار القبلي يقيس مستوى الطالب في ست مهارات، والدرجة من ١٠٠ وتتحول إلى مستوى.</div>
+ <table><tr><th>Section</th><th>Marks</th><th>How it is scored</th></tr>
+ <tr><td>Listening</td><td>15</td><td>Automatic (10 questions)</td></tr>
+ <tr><td>Reading</td><td>20</td><td>Automatic (10 questions)</td></tr>
+ <tr><td>Grammar</td><td>20</td><td>Automatic (20 questions)</td></tr>
+ <tr><td>Vocabulary</td><td>15</td><td>Automatic (15 questions)</td></tr>
+ <tr><td>Writing</td><td>15</td><td>Teacher rubric (5 criteria × 3)</td></tr>
+ <tr><td>Speaking</td><td>15</td><td>Teacher rubric (5 criteria × 3)</td></tr>
+ <tr><th>Total</th><th>100</th><th></th></tr></table>
+ <p class="small">Questions move from easy (A1) to advanced (C1). Students should answer every question and guess if unsure. Time: about 60 to 75 minutes.</p>
+ <div class="ar">الأسئلة تتدرج من السهل إلى المتقدم، ويجاوب الطالب على كل الأسئلة حتى لو ما كان متأكد.</div>
+</div>
+<div class="card">
+ <h3>Student information</h3>
+ <div class="grid2">
+  <div><label>Student name *</label><input type="text" id="f_name" value="${esc(i.name)}" oninput="setInfo('name',this.value)"></div>
+  <div><label>Grade / class</label><input type="text" id="f_grade" value="${esc(i.grade)}" oninput="setInfo('grade',this.value)"></div>
+  <div><label>Age</label><input type="text" value="${esc(i.age)}" oninput="setInfo('age',this.value)"></div>
+  <div><label>Test date</label><input type="date" value="${esc(i.date)}" oninput="setInfo('date',this.value)"></div>
+  <div><label>Teacher name</label><input type="text" value="${esc(i.teacher)}" oninput="setInfo('teacher',this.value)"></div>
+ </div>
+ <div class="btns"><button class="danger" onclick="resetAll()">Start a new student</button>
+ <button class="primary" id="startBtn" ${i.name.trim()?'':'disabled'} onclick="S.start=S.start||Date.now();go(1)">Start test ›</button></div>
+</div>`;}
+function setInfo(k,v){S.info[k]=v;save();if(k==="name")document.getElementById("startBtn").disabled=!v.trim();}
+function resetAll(){if(!confirm("Clear all answers and start a new student?"))return;S=fresh();save();for(const k in recordings)delete recordings[k];render();}
+
+function sListening(){let n=0;return `
+<div class="card"><h2>Part 1: Listening</h2>
+<p>Press <b>Play</b> to hear each recording. You can listen <b>two times</b> only. Then answer the questions.</p>
+<div class="ar">اضغط تشغيل واسمع المقطع، تقدر تسمعه مرتين فقط، بعدها جاوب.</div>
+<div class="warn">Use headphones or turn the volume up. Each recording is played by a natural human-like voice.</div>
+<p class="small" id="count-listening">${answered("listening")}</p></div>
+${LISTENING.map(c=>{const p=S.plays[c.id]||0;return `<div class="card"><h3>Recording ${c.id.slice(1)} <span class="lvl">${c.level}</span></h3>
+<div class="audio"><button class="primary" id="pl-${c.id}" ${p>=2?'disabled':''} onclick="playClip('${c.id}')">▶ Play</button>
+<span class="small" id="pc-${c.id}">Plays left: ${2-p}</span></div>
+${c.qs.map((q,j)=>mcq("listening",c.id+"_"+j,q,++n)).join("")}</div>`}).join("")}
+<div class="card">${nav(0,2)}</div>`;}
+const clipAudio={};
+function playClip(id){
+  const c=LISTENING.find(x=>x.id===id); const p=S.plays[id]||0; if(p>=2)return;
+  Object.values(clipAudio).forEach(x=>{try{x.pause();}catch(e){}});
+  const au=clipAudio[id]||(clipAudio[id]=new Audio("audio/"+id+".mp3"));
+  au.currentTime=0;
+  const b=document.getElementById("pl-"+id); b.disabled=true; b.textContent="♪ Playing...";
+  const done=()=>{S.plays[id]=p+1;save();b.textContent="▶ Play";b.disabled=S.plays[id]>=2;
+    const pc=document.getElementById("pc-"+id); if(pc) pc.textContent="Plays left: "+(2-S.plays[id]);};
+  au.onended=done;
+  au.play().catch(()=>{b.textContent="▶ Play";b.disabled=false;alert("The audio could not start. Please check the volume and press Play again.");});
+}
+
+function sReading(){let n=0;return `
+<div class="card"><h2>Part 2: Reading</h2><p>Read each passage carefully, then answer the questions.</p>
+<div class="ar">اقرأ كل قطعة بتركيز ثم جاوب على الأسئلة.</div><p class="small" id="count-reading">${answered("reading")}</p></div>
+${READING.map(r=>`<div class="card"><h3>${r.title} <span class="lvl">${r.level}</span></h3><div class="passage">${esc(r.text)}</div>
+${r.qs.map((q,j)=>mcq("reading",r.id+"_"+j,q,++n)).join("")}</div>`).join("")}
+<div class="card">${nav(1,3)}</div>`;}
+
+function sGrammar(){return `
+<div class="card"><h2>Part 3: Grammar</h2><p>Choose the correct answer to complete each sentence.</p>
+<div class="ar">اختر الإجابة الصحيحة لإكمال الجملة.</div><p class="small" id="count-grammar">${answered("grammar")}</p>
+${GRAMMAR.map((q,i)=>mcq("grammar","G"+i,q,i+1)).join("")}${nav(2,4)}</div>`;}
+
+function sVocab(){return `
+<div class="card"><h2>Part 4: Vocabulary</h2><p>Choose the best word or meaning.</p>
+<div class="ar">اختر الكلمة أو المعنى المناسب.</div><p class="small" id="count-vocab">${answered("vocab")}</p>
+${VOCAB.map((q,i)=>mcq("vocab","V"+i,q,i+1)).join("")}${nav(3,5)}</div>`;}
+
+function wc(t){return (t.trim().match(/[A-Za-z'’-]+/g)||[]).length;}
+function sWriting(){return `
+<div class="card"><h2>Part 5: Writing</h2>
+<div class="passage"><b>${WRITING_PROMPT.title}:</b> ${esc(WRITING_PROMPT.text)}</div>
+<div class="ar">اكتب عن أجمل يوم تتذكره: وين كنت؟ مين كان معك؟ وش صار؟ وش كان شعورك؟</div>
+<p class="small">${esc(WRITING_PROMPT.tip)}</p>
+<textarea id="wtxt" spellcheck="false" placeholder="Write here..." oninput="S.writing=this.value;save();document.getElementById('wc').textContent=wc(this.value)">${esc(S.writing)}</textarea>
+<p class="small">Words: <b id="wc">${wc(S.writing)}</b></p>
+${nav(4,6)}</div>`;}
+
+function sSpeaking(){return `
+<div class="card"><h2>Part 6: Speaking</h2>
+<p>For each task, press <b>Record</b>, speak, then press <b>Stop</b>. The teacher listens and scores. If recording is not available, the teacher scores live.</p>
+<div class="ar">اضغط تسجيل وتكلم، وبعدين اضغط إيقاف. المعلمة تسمع وتقيّم.</div>
+<div class="warn">The browser will ask for microphone permission. Recordings stay on this device only and are not uploaded.</div></div>
+${SPEAKING.map((t,i)=>`<div class="card"><h3>Task ${i+1}: ${t.t} <span class="lvl">${t.lv}</span></h3>
+<p>${esc(t.d)}</p><p class="small">Suggested time: about ${t.sec} seconds</p>
+<div class="rec"><button class="primary" id="rb-${t.id}" onclick="toggleRec('${t.id}')">● Record</button>
+<span id="rs-${t.id}" class="small">${recordings[t.id]?'Recorded ✓':''}</span></div>
+<div id="ra-${t.id}">${recordings[t.id]?`<audio controls src="${recordings[t.id]}"></audio>`:''}</div>
+<label>Teacher notes (optional)</label><input type="text" value="${esc(S.speakNotes[t.id]||'')}" oninput="S.speakNotes['${t.id}']=this.value;save()"></div>`).join("")}
+<div class="card">${nav(5,7,"Finish student part ›")}</div>`;}
+let mr=null, chunks=[], recId=null, recTimer=null, recStart=0;
+async function toggleRec(id){
+  if(mr && mr.state==="recording"){ if(recId===id){mr.stop();} return; }
+  if(!navigator.mediaDevices||!window.MediaRecorder){alert("Recording is not supported on this browser. The teacher can score the speaking live.");return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mr=new MediaRecorder(stream); chunks=[]; recId=id; recStart=Date.now();
+    mr.ondataavailable=e=>chunks.push(e.data);
+    mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop()); clearInterval(recTimer);
+      const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"}); if(recordings[id])URL.revokeObjectURL(recordings[id]);
+      recordings[id]=URL.createObjectURL(blob);
+      document.getElementById("rb-"+id).textContent="● Record again";
+      document.getElementById("rs-"+id).textContent="Recorded ✓ ("+Math.round((Date.now()-recStart)/1000)+" s)";
+      document.getElementById("ra-"+id).innerHTML=`<audio controls src="${recordings[id]}"></audio>`;};
+    mr.start();
+    document.getElementById("rb-"+id).textContent="■ Stop";
+    recTimer=setInterval(()=>{document.getElementById("rs-"+id).innerHTML=`<span class="dot"></span> Recording... ${Math.round((Date.now()-recStart)/1000)} s`;},500);
+  }catch(e){alert("Microphone permission was not given. The teacher can score the speaking live.");}
+}
+
+function rubricRows(arr,key){return arr.map((c,i)=>`<div class="rubric"><div>${c}</div>
+<select onchange="S.${key}[${i}]=this.value===''?null:+this.value;save();updTeach()">
+<option value="">Choose...</option>${RLAB.map((l,j)=>`<option value="${j}" ${S[key][i]===j?'selected':''}>${l}</option>`).join("")}</select></div>`).join("");}
+function sTeacher(){return `
+<div class="card"><h2>Teacher scoring</h2>
+<p>Score the writing and speaking using the rubric. Each criterion is out of 3.</p>
+<div class="ar">هذا الجزء للمعلمة: قيّمي الكتابة والمحادثة حسب المعايير، كل معيار من ٣.</div>
+<table><tr><th>Score</th><th>Descriptor</th></tr>
+<tr><td>0</td><td>No answer, or cannot be understood</td></tr>
+<tr><td>1</td><td>Limited: simple words and phrases, many errors (A1-A2)</td></tr>
+<tr><td>2</td><td>Good: clear connected sentences, some errors that do not block meaning (B1-B2)</td></tr>
+<tr><td>3</td><td>Excellent: fluent, varied and accurate language (C1+)</td></tr></table></div>
+<div class="card"><h3>Writing <span class="small" id="wsum"></span></h3>
+<div class="passage" style="white-space:pre-wrap">${S.writing.trim()?esc(S.writing):'<i>No writing submitted.</i>'}</div>
+<p class="small">Words: ${wc(S.writing)}</p>${rubricRows(RUBRIC_W,"rw")}</div>
+<div class="card"><h3>Speaking <span class="small" id="ssum"></span></h3>
+${SPEAKING.map(t=>`<p><b>${t.t}</b> ${recordings[t.id]?`<br><audio controls src="${recordings[t.id]}"></audio>`:'<span class="small">(no recording, score from live listening)</span>'}
+${S.speakNotes[t.id]?`<br><span class="small">Note: ${esc(S.speakNotes[t.id])}</span>`:''}</p>`).join("")}
+${rubricRows(RUBRIC_S,"rs")}</div>
+<div class="card"><label>Teacher's overall comments (appear in the report)</label>
+<textarea style="min-height:110px" oninput="S.tnotes=this.value;save()">${esc(S.tnotes)}</textarea>
+<p class="small" id="tmiss"></p>
+<div class="btns"><button class="ghost" onclick="go(6)">‹ Back</button>
+<button class="primary" id="toRes" onclick="S.end=S.end||Date.now();go(8)">Show results ›</button></div></div>`;}
+function updTeach(){const w=S.rw.filter(x=>x!==null),s=S.rs.filter(x=>x!==null);
+ const a=document.getElementById("wsum"),b=document.getElementById("ssum"),m=document.getElementById("tmiss");
+ if(a)a.textContent=`(${w.reduce((x,y)=>x+y,0)} / 15)`; if(b)b.textContent=`(${s.reduce((x,y)=>x+y,0)} / 15)`;
+ const miss=10-w.length-s.length; if(m)m.textContent=miss?`${miss} rubric item(s) not scored yet; unscored items count as 0.`:'All rubric items scored ✓';}
+setTimeout(()=>{},0);
+
+/* ================= SCORING ================= */
+function objItems(){
+ const out=[];
+ LISTENING.forEach(c=>c.qs.forEach((q,j)=>out.push({sec:"listening",id:c.id+"_"+j,q,w:1.5})));
+ READING.forEach(r=>r.qs.forEach((q,j)=>out.push({sec:"reading",id:r.id+"_"+j,q,w:2})));
+ GRAMMAR.forEach((q,i)=>out.push({sec:"grammar",id:"G"+i,q,w:1}));
+ VOCAB.forEach((q,i)=>out.push({sec:"vocab",id:"V"+i,q,w:1}));
+ return out;
+}
+function compute(){
+ const sc={listening:0,reading:0,grammar:0,vocab:0};
+ const band={A1:[0,0],A2:[0,0],B1:[0,0],B2:[0,0],C1:[0,0]};
+ objItems().forEach(it=>{const ok=S.ans[it.sec][it.id]===it.q.a; if(ok)sc[it.sec]+=it.w; band[it.q.lv][1]++; if(ok)band[it.q.lv][0]++;});
+ sc.writing=S.rw.reduce((a,b)=>a+(b||0),0); sc.speaking=S.rs.reduce((a,b)=>a+(b||0),0);
+ const total=Math.round(Object.values(sc).reduce((a,b)=>a+b,0)*10)/10;
+ const lv=LEVELS.find(l=>Math.round(total)>=l.min&&Math.round(total)<=l.max)||LEVELS[0];
+ let reached="Pre-A1"; for(const k of ["A1","A2","B1","B2","C1"]){const [c,t]=band[k]; if(t&&c/t>=0.6)reached=k; else break;}
+ return {sc,total,lv,band,reached};
+}
+function colorFor(p){return p>=75?"var(--ok)":p>=50?"var(--gold)":"var(--bad)";}
+function chip(p){return p>=75?'<span class="pill chip-ok">Strength</span>':p>=50?'<span class="pill chip-mid">Developing</span>':'<span class="pill chip-bad">Focus area</span>';}
+
+function sResults(){return `
+<div class="card"><div class="btns" style="margin-top:0">
+<button class="ghost" onclick="go(7)">‹ Back to scoring</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" onclick="downloadPDF()">⬇ Download PDF report</button>
+<button class="danger" onclick="resetAll()">New student</button></div></div>
+<p class="small" id="pdfmsg"></p></div>
+<div class="card" style="padding:0;overflow:hidden"><div id="report"></div></div>`;}
+
+function drawResults(){
+ const r=compute(), i=S.info;
+ const mins=S.end&&S.start?Math.max(1,Math.round((S.end-S.start)/60000)):null;
+ const pct=k=>Math.round(r.sc[k]/SECTIONS.find(s=>s.key===k).max*100);
+ const sorted=SECTIONS.map(s=>({...s,p:pct(s.key)})).sort((a,b)=>b.p-a.p);
+ const strengths=sorted.filter(s=>s.p>=75).map(s=>s.name);
+ const focus=sorted.filter(s=>s.p<60).map(s=>s);
+ const missingObj=SECTIONS.slice(0,4).reduce((a,s)=>a+(totalQ(s.key)-Object.keys(S.ans[s.key]).length),0);
+ const unscored=S.rw.filter(x=>x===null).length+S.rs.filter(x=>x===null).length;
+ document.getElementById("report").innerHTML=`
+ <div class="rhead"><div><h1>English Placement Report</h1><div class="small">Pre-test · CEFR-aligned</div></div>
+ <div class="small" style="text-align:right">Date: <b>${esc(i.date||"")}</b>${mins?`<br>Time taken: ${mins} min`:''}</div></div>
+ <table class="avoid"><tr><th>Student</th><td>${esc(i.name)}</td><th>Grade</th><td>${esc(i.grade)}</td></tr>
+ <tr><th>Age</th><td>${esc(i.age)}</td><th>Teacher</th><td>${esc(i.teacher)}</td></tr></table>
+
+ <div class="card avoid" style="margin-top:14px"><div class="levelbox">
+  <div><div class="small">Total score</div><div class="big">${r.total}<span style="font-size:1.3rem;color:var(--muted)"> / 100</span></div></div>
+  <div class="badge">${r.lv.code}</div>
+  <div style="flex:1;min-width:220px"><b>${r.lv.en}</b> <span class="ar" style="display:inline">(${r.lv.ar})</span><br><span class="small">${r.lv.desc}</span></div>
+ </div></div>
+
+ <div class="card avoid"><h3 style="margin-top:0">Skill breakdown</h3><div class="bars">
+ ${SECTIONS.map(s=>{const p=pct(s.key);return `<div class="row"><div>${s.name}</div><div class="bar"><div style="width:${p}%;background:${colorFor(p)}"></div></div><div><b>${Math.round(r.sc[s.key]*10)/10}</b> / ${s.max}</div></div>`}).join("")}
+ </div>
+ <table><tr><th>Skill</th><th>Score</th><th>%</th><th>Status</th></tr>
+ ${SECTIONS.map(s=>`<tr><td>${s.name}</td><td>${Math.round(r.sc[s.key]*10)/10} / ${s.max}</td><td>${pct(s.key)}%</td><td>${chip(pct(s.key))}</td></tr>`).join("")}
+ </table></div>
+
+ <div class="card avoid"><h3 style="margin-top:0">Accuracy by difficulty level (objective questions)</h3>
+ <table><tr><th>Level</th>${["A1","A2","B1","B2","C1"].map(k=>`<th>${k}</th>`).join("")}</tr>
+ <tr><td>Correct</td>${["A1","A2","B1","B2","C1"].map(k=>{const[c,t]=r.band[k];return `<td>${c} / ${t} (${t?Math.round(c/t*100):0}%)</td>`}).join("")}</tr></table>
+ <p class="small">Highest level answered consistently (60%+ at that level and all levels below): <b>${r.reached}</b>.
+ ${r.reached!==r.lv.code && !(r.lv.code==="C2"&&r.reached==="C1")?`This differs from the overall level (${r.lv.code}); the teacher may confirm the placement in the first lessons.`:'This confirms the overall level.'}</p></div>
+
+ <div class="card avoid"><h3 style="margin-top:0">Strengths and focus areas</h3>
+ <p><b>Strengths:</b> ${strengths.length?strengths.join(", "):"No skill above 75% yet; build a strong base across all skills."}</p>
+ ${focus.length?`<p><b>Focus areas and plan:</b></p><ul>${focus.map(s=>`<li><b>${s.name} (${s.p}%):</b> ${RECS[s.key]}</li>`).join("")}</ul>`:'<p><b>Focus areas:</b> No skill below 60%. Continue with level-appropriate enrichment and more challenging texts and tasks.</p>'}
+ </div>
+
+ ${S.tnotes.trim()?`<div class="card avoid"><h3 style="margin-top:0">Teacher's comments</h3><p style="white-space:pre-wrap">${esc(S.tnotes)}</p></div>`:''}
+ ${(missingObj||unscored)?`<p class="small">Note: ${missingObj?missingObj+' unanswered question(s) counted as incorrect. ':''}${unscored?unscored+' rubric item(s) not scored, counted as 0.':''}</p>`:''}
+
+ <div class="card avoid"><h3 style="margin-top:0">CEFR scale used</h3>
+ <table><tr><th>Score</th><th>Level</th><th>Description</th></tr>
+ ${LEVELS.map(l=>`<tr ${l.code===r.lv.code?'style="background:#e6f4f3;font-weight:600"':''}><td>${l.min}-${l.max}</td><td>${l.code} ${l.en}</td><td>${l.desc}</td></tr>`).join("")}</table></div>
+
+ <div class="rfoot">Designed &amp; Developed by Nora Aldossari · linkedin.com/in/nora-al-dossari-918246132</div>`;
+}
+
+function downloadPDF(){
+ const el=document.getElementById("report"), msg=document.getElementById("pdfmsg");
+ const name=(S.info.name||"student").trim().replace(/[^\w؀-ۿ -]/g,"").replace(/\s+/g,"_");
+ if(typeof html2pdf==="undefined"){msg.textContent="Opening the print window; choose 'Save as PDF'.";window.print();return;}
+ msg.textContent="Preparing the PDF...";
+ html2pdf().set({margin:[8,8,10,8],filename:`Placement_Report_${name}_${S.info.date||""}.pdf`,
+   image:{type:"jpeg",quality:0.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
+   jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:".avoid"}})
+  .from(el).save().then(()=>msg.textContent="PDF downloaded ✓").catch(()=>{msg.textContent="Opening the print window; choose 'Save as PDF'.";window.print();});
+}
+
+const _render=render; render=function(){_render(); if(S.step===7)updTeach();};
+render();
+</script>
+<style media="print">
+header,footer,.steps,.progress,.card>.btns,#pdfmsg{display:none!important}
+body{background:#fff}.wrap{max-width:none;padding:0}.card{box-shadow:none}
+</style>
+</body>
+</html>
