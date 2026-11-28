@@ -87,7 +87,9 @@ footer a{color:var(--teal)}
   <div class="steps" id="steps"></div>
   <div id="app"></div>
 </div>
-<footer>Designed &amp; Developed by Nora Aldossari · <a href="https://www.linkedin.com/in/nora-al-dossari-918246132" target="_blank" rel="noopener">LinkedIn</a></footer>
+<footer>Designed &amp; Developed by Nora Aldossari · <a href="https://www.linkedin.com/in/nora-al-dossari-918246132" target="_blank" rel="noopener">LinkedIn</a>
+<div style="margin-top:8px">© 2026 Nora Aldossari. All rights reserved. This test may not be shared or used without the owner's permission.</div>
+<div dir="rtl" style="margin-top:4px;font-family:Tahoma,sans-serif">© 2026 نورة الدوسري. جميع الحقوق محفوظة، ولا يجوز مشاركة هذا الاختبار أو استخدامه إلا بإذن من صاحبته.</div></footer>
 
 <script>
 /* ================= TEST CONTENT ================= */
@@ -491,7 +493,7 @@ function drawResults(){
  <table><tr><th>Score</th><th>Level</th><th>Description</th></tr>
  ${LEVELS.map(l=>`<tr ${l.code===r.lv.code?'style="background:#e6f4f3;font-weight:600"':''}><td>${l.min}-${l.max}</td><td>${l.code} ${l.en}</td><td>${l.desc}</td></tr>`).join("")}</table></div>
 
- <div class="rfoot">Designed &amp; Developed by Nora Aldossari · linkedin.com/in/nora-al-dossari-918246132</div>`;
+ <div class="rfoot">Designed &amp; Developed by Nora Aldossari · linkedin.com/in/nora-al-dossari-918246132<br>© 2026 Nora Aldossari. All rights reserved. Not to be shared or used without the owner's permission.<br><span dir="rtl" style="font-family:Tahoma,sans-serif">جميع الحقوق محفوظة، ولا يجوز المشاركة أو الاستخدام إلا بإذن من صاحبته.</span></div>`;
 }
 
 function downloadPDF(){
